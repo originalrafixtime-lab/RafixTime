@@ -14,7 +14,11 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Arial;
+font-family:Arial,sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
 }
 
 body{
@@ -24,19 +28,22 @@ overflow-x:hidden;
 }
 
 .header{
-padding:30px 50px;
+width:100%;
+padding:20px 30px;
 display:flex;
 justify-content:space-between;
 align-items:center;
-background:rgba(0,0,0,0.8);
+background:#111;
 border-bottom:2px solid orange;
 position:sticky;
 top:0;
-z-index:999;
+z-index:1000;
+flex-wrap:wrap;
+gap:20px;
 }
 
 .logo{
-font-size:48px;
+font-size:42px;
 font-weight:bold;
 }
 
@@ -46,18 +53,19 @@ color:orange;
 
 .menu{
 display:flex;
-gap:20px;
+gap:15px;
 flex-wrap:wrap;
+justify-content:center;
 }
 
 .menu a{
 text-decoration:none;
 color:white;
-font-size:18px;
+background:#1d1d1d;
+padding:12px 22px;
+border-radius:14px;
+font-size:17px;
 font-weight:bold;
-padding:14px 24px;
-border-radius:15px;
-background:#1c1c1c;
 transition:0.3s;
 border:1px solid rgba(255,140,0,0.2);
 }
@@ -68,7 +76,7 @@ transform:translateY(-3px);
 }
 
 .hero{
-padding:140px 20px;
+padding:130px 20px;
 text-align:center;
 position:relative;
 overflow:hidden;
@@ -80,7 +88,7 @@ width:700px;
 height:700px;
 background:orange;
 filter:blur(180px);
-opacity:0.18;
+opacity:0.15;
 top:-250px;
 left:50%;
 transform:translateX(-50%);
@@ -97,7 +105,7 @@ z-index:2;
 position:relative;
 margin-top:25px;
 font-size:28px;
-color:#cccccc;
+color:#d0d0d0;
 z-index:2;
 }
 
@@ -106,44 +114,44 @@ position:relative;
 margin-top:50px;
 display:flex;
 justify-content:center;
-gap:25px;
+gap:20px;
 flex-wrap:wrap;
 z-index:2;
 }
 
 .btn{
-text-decoration:none;
-padding:22px 45px;
-border-radius:22px;
-font-size:28px;
+padding:20px 40px;
+border-radius:20px;
+font-size:25px;
 font-weight:bold;
+text-decoration:none;
 color:white;
 transition:0.3s;
 display:inline-block;
 }
 
 .btn:hover{
-transform:scale(1.08);
+transform:scale(1.07);
 }
 
 .donate{
 background:linear-gradient(45deg,#ff8800,#ffb347);
-box-shadow:0 0 30px rgba(255,140,0,0.4);
+box-shadow:0 0 25px rgba(255,140,0,0.35);
 }
 
 .rules{
-background:#1f1f1f;
+background:#1e1e1e;
 border:2px solid orange;
 }
 
 .telegram{
 background:#229ED9;
-box-shadow:0 0 25px rgba(34,158,217,0.4);
+box-shadow:0 0 20px rgba(34,158,217,0.35);
 }
 
 .vk{
 background:#0077FF;
-box-shadow:0 0 25px rgba(0,119,255,0.4);
+box-shadow:0 0 20px rgba(0,119,255,0.35);
 }
 
 .section{
@@ -153,10 +161,10 @@ margin:auto;
 }
 
 .title{
-font-size:60px;
 text-align:center;
-margin-bottom:60px;
+font-size:60px;
 font-weight:bold;
+margin-bottom:60px;
 }
 
 .cards{
@@ -166,63 +174,141 @@ gap:30px;
 }
 
 .card{
-background:#161616;
+background:#151515;
 padding:40px;
-border-radius:30px;
+border-radius:28px;
 border:1px solid rgba(255,140,0,0.2);
 transition:0.3s;
 }
 
 .card:hover{
-transform:translateY(-10px);
-box-shadow:0 0 35px rgba(255,140,0,0.2);
+transform:translateY(-8px);
+box-shadow:0 0 30px rgba(255,140,0,0.18);
 }
 
 .card h2{
-font-size:38px;
+font-size:34px;
 color:orange;
 margin-bottom:20px;
 }
 
 .card p{
-font-size:22px;
+font-size:21px;
 line-height:1.7;
 color:#d0d0d0;
+}
+
+.open-btn{
+margin-top:25px;
+padding:15px 28px;
+border:none;
+border-radius:15px;
+background:orange;
+color:white;
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.open-btn:hover{
+transform:scale(1.05);
 }
 
 .about{
 background:#141414;
 padding:50px;
-border-radius:35px;
+border-radius:30px;
 border:1px solid rgba(255,140,0,0.2);
 text-align:center;
 }
 
 .about p{
-font-size:24px;
+font-size:23px;
 line-height:2;
 color:#d0d0d0;
 }
 
 .footer{
-margin-top:100px;
-padding:40px;
+margin-top:70px;
+padding:40px 20px;
 text-align:center;
-font-size:20px;
-color:#888888;
+font-size:18px;
+color:#888;
 border-top:1px solid rgba(255,140,0,0.2);
 }
 
-@media(max-width:850px){
-
-.header{
-flex-direction:column;
-gap:20px;
-padding:25px;
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:5000;
 }
 
+.popup{
+background:#151515;
+max-width:750px;
+width:100%;
+padding:35px;
+border-radius:30px;
+text-align:center;
+position:relative;
+border:2px solid orange;
+animation:popup 0.25s ease;
+}
+
+.popup img{
+width:100%;
+border-radius:20px;
+margin-bottom:30px;
+}
+
+.popup h1{
+font-size:50px;
+color:orange;
+margin-bottom:25px;
+}
+
+.popup p{
+font-size:24px;
+line-height:1.8;
+color:#d0d0d0;
+}
+
+.close{
+position:absolute;
+top:15px;
+right:25px;
+font-size:40px;
+cursor:pointer;
+color:white;
+}
+
+@keyframes popup{
+
+from{
+transform:scale(0.8);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+@media(max-width:900px){
+
 .hero h1{
-font-size:55px;
+font-size:58px;
 }
 
 .hero p{
@@ -234,8 +320,71 @@ font-size:42px;
 }
 
 .btn{
-font-size:22px;
-padding:18px 30px;
+font-size:21px;
+padding:18px 28px;
+}
+
+.logo{
+font-size:34px;
+}
+
+.card h2{
+font-size:28px;
+}
+card p{
+font-size:18px;
+}
+
+.about p{
+font-size:20px;
+}
+
+.popup h1{
+font-size:36px;
+}
+
+.popup p{
+font-size:19px;
+}
+
+}
+
+@media(max-width:600px){
+
+.header{
+justify-content:center;
+text-align:center;
+}
+
+.hero{
+padding:110px 15px;
+}
+
+.hero h1{
+font-size:44px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.title{
+font-size:34px;
+}
+
+.menu a{
+font-size:15px;
+padding:10px 18px;
+}
+
+.btn{
+width:100%;
+max-width:320px;
+font-size:20px;
+}
+
+.card{
+padding:30px;
 }
 
 }
@@ -254,7 +403,7 @@ padding:18px 30px;
 
 <div class="menu">
 
-<a href="https://rafixtime.easydonate.ru">
+<a href="https://rafixtime.easydonate.ru (https://rafixtime.easydonate.ru/)">
 Донат
 </a>
 
@@ -290,7 +439,7 @@ VK
 <div class="buttons">
 
 <a class="btn donate"
-href="https://rafixtime.easydonate.ru">
+href="https://rafixtime.easydonate.ru (https://rafixtime.easydonate.ru/)">
 ДОНАТ
 </a>
 
@@ -316,7 +465,7 @@ VK
 <section class="section">
 
 <div class="title">
-Особенности сервера
+Режимы сервера
 </div>
 
 <div class="cards">
@@ -324,11 +473,27 @@ VK
 <div class="card">
 
 <h2>
-⚔ Гриферский режим
+⚔️ ГРИФ
 </h2>
 
 <p>
-Настоящее выживание с полной свободой действий и интересным геймплеем.
+Классический гриферский режим с PvP, рейдами, кланами и свободой действий.
+</p>
+
+<button class="open-btn" onclick="openMenu()">
+Подробнее
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>
+🌍 SMP
+</h2>
+
+<p>
+Закрытый SMP сервер на версии 1.21.11 только для администрации проекта.
 </p>
 
 </div>
@@ -336,23 +501,11 @@ VK
 <div class="card">
 
 <h2>
-⚡ Плагины
+🔥 ДУЭЛИ
 </h2>
 
 <p>
-Удобные и полезные плагины без перегруженности сервера лишними механиками.
-</p>
-
-</div>
-
-<div class="card">
-
-<h2>
-🔥 Обновления
-</h2>
-
-<p>
-Постоянные обновления и развитие проекта для комфортной игры.
+Создание PvP комнат, дуэли 1 на 1, выбор наборов и сражения на аренах.
 </p>
 
 </div>
@@ -380,10 +533,10 @@ VK
 • Активное сообщество
 <br><br>
 
-• Уникальный стиль проекта
+• Частые обновления
 <br><br>
 
-• Сервер создаётся для игроков
+• Уникальный стиль проекта
 
 </p>
 
@@ -396,6 +549,55 @@ VK
 RafixTime © 2026
 
 </footer>
+
+<div class="overlay" id="overlay">
+
+<div class="popup">
+
+<span class="close" onclick="closeMenu()">
+×
+</span>
+
+<img src="324BD92E-4EF2-47F6-A592-D005443650D4.jpeg">
+
+<h1>
+⚔️ ГРИФ
+</h1>
+
+<p>
+
+🔥 Глобальный вайп сервера
+<br><br>
+
+📅 Вайп 9 декабря
+<br><br>
+
+🕑 В 14:00 по МСК
+<br><br>
+
+⚡️ Новый сезон, обновления и свежий старт для всех игроков.
+
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function openMenu(){
+
+document.getElementById('overlay').style.display='flex';
+
+}
+
+function closeMenu(){
+
+document.getElementById('overlay').style.display='none';
+
+}
+
+</script>
 
 </body>
 </html>
