@@ -68,6 +68,23 @@ font-size:17px;
 font-weight:bold;
 transition:0.3s;
 border:1px solid rgba(255,140,0,0.2);
+position:relative;
+overflow:hidden;
+}
+
+.menu a::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,0.25),transparent);
+transition:0.5s;
+}
+
+.menu a:hover::before{
+left:100%;
 }
 
 .menu a:hover{
@@ -92,6 +109,47 @@ opacity:0.15;
 top:-250px;
 left:50%;
 transform:translateX(-50%);
+animation:pulseGlow 6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow{
+0%,100%{
+opacity:0.15;
+transform:translateX(-50%) scale(1);
+}
+50%{
+opacity:0.28;
+transform:translateX(-50%) scale(1.1);
+}
+}
+
+.particles{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:1;
+}
+
+.particle{
+position:absolute;
+background:orange;
+border-radius:2px;
+opacity:0.35;
+animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0.35;
+}
+100%{
+transform:translateY(-700px) rotate(180deg);
+opacity:0;
+}
 }
 
 .hero h1{
@@ -99,6 +157,7 @@ position:relative;
 font-size:90px;
 font-weight:900;
 z-index:2;
+animation:fadeInDown 0.9s ease;
 }
 
 .hero p{
@@ -107,6 +166,18 @@ margin-top:25px;
 font-size:28px;
 color:#d0d0d0;
 z-index:2;
+animation:fadeInDown 1.1s ease;
+}
+
+@keyframes fadeInDown{
+from{
+opacity:0;
+transform:translateY(-25px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
 }
 
 .buttons{
@@ -178,7 +249,14 @@ background:#151515;
 padding:40px;
 border-radius:28px;
 border:1px solid rgba(255,140,0,0.2);
-transition:0.3s;
+transition:0.4s;
+opacity:0;
+transform:translateY(30px);
+}
+
+.card.visible{
+opacity:1;
+transform:translateY(0);
 }
 
 .card:hover{
@@ -215,12 +293,26 @@ transition:0.3s;
 transform:scale(1.05);
 }
 
+.mode-icon{
+width:70px;
+height:70px;
+margin-bottom:18px;
+}
+
 .about{
 background:#141414;
 padding:50px;
 border-radius:30px;
 border:1px solid rgba(255,140,0,0.2);
 text-align:center;
+opacity:0;
+transform:translateY(30px);
+transition:0.6s;
+}
+
+.about.visible{
+opacity:1;
+transform:translateY(0);
 }
 
 .about p{
@@ -289,6 +381,12 @@ right:25px;
 font-size:40px;
 cursor:pointer;
 color:white;
+transition:0.3s;
+}
+
+.close:hover{
+transform:rotate(90deg);
+color:orange;
 }
 
 @keyframes popup{
@@ -407,7 +505,7 @@ padding:30px;
 Донат
 </a>
 
-<a href="https://m.vk.ru/@rafixtime_official-osnovnye-polozheniya-i-pravila-proekta-rafixtime">
+<a href="https://discord.gg/tYeJsvw6GT">
 Правила
 </a>
 
@@ -427,6 +525,8 @@ VK
 
 <div class="glow"></div>
 
+<div class="particles" id="particles"></div>
+
 <h1>
 Добро пожаловать<br>
 на RafixTime
@@ -444,7 +544,7 @@ href="https://rafixtime.easydonate.ru/">
 </a>
 
 <a class="btn rules"
-href="https://m.vk.ru/@rafixtime_official-osnovnye-polozheniya-i-pravila-proekta-rafixtime">
+href="https://discord.gg/tYeJsvw6GT">
 ПРАВИЛА
 </a>
 
@@ -472,6 +572,13 @@ VK
 
 <div class="card">
 
+<svg class="mode-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<rect x="8" y="8" width="20" height="20" fill="#ff8800"/>
+<rect x="36" y="8" width="20" height="20" fill="#3a3a3a"/>
+<rect x="8" y="36" width="20" height="20" fill="#3a3a3a"/>
+<rect x="36" y="36" width="20" height="20" fill="#ff8800"/>
+</svg>
+
 <h2>
 ⚔️ ГРИФ
 </h2>
@@ -488,24 +595,39 @@ VK
 
 <div class="card">
 
+<svg class="mode-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<circle cx="32" cy="32" r="24" fill="none" stroke="#ff8800" stroke-width="6"/>
+<circle cx="32" cy="32" r="8" fill="#ff8800"/>
+</svg>
+
 <h2>
 🌍 SMP
 </h2>
 
 <p>
-Закрытый SMP сервер на версии 1.21.11 только для администрации проекта.
+Анархия SMP — территория без правил и ограничений. Никаких кланов из
+администрации, полная свобода действий: стройте, гриферьте, воюйте
+и выживайте так, как считаете нужным. Только вы и мир, где выживает
+сильнейший.
 </p>
 
 </div>
 
 <div class="card">
 
+<svg class="mode-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<polygon points="32,6 40,26 62,26 44,40 50,60 32,48 14,60 20,40 2,26 24,26" fill="#ff8800"/>
+</svg>
+
 <h2>
 🔥 ДУЭЛИ
 </h2>
 
 <p>
-Создание PvP комнат, дуэли 1 на 1, выбор наборов и сражения на аренах.
+Создавайте приватные PvP-комнаты и бросайте вызов другим игрокам
+в дуэлях 1 на 1. Выбирайте наборы снаряжения, настраивайте арену
+и доказывайте, кто здесь лучший боец — быстрые и честные бои без
+потери прогресса на основном мире.
 </p>
 
 </div>
@@ -596,6 +718,54 @@ function closeMenu(){
 document.getElementById('overlay').style.display='none';
 
 }
+
+// плавающие частицы в hero-блоке
+(function(){
+
+var container = document.getElementById('particles');
+var count = 20;
+
+for(var i = 0; i < count; i++){
+
+var p = document.createElement('div');
+p.className = 'particle';
+
+var size = Math.random() * 4 + 2;
+p.style.width = size + 'px';
+p.style.height = size + 'px';
+p.style.left = Math.random() * 100 + '%';
+p.style.top = (Math.random() * 40 + 60) + '%';
+p.style.animationDuration = (Math.random() * 6 + 6) + 's';
+p.style.animationDelay = (Math.random() * 6) + 's';
+
+container.appendChild(p);
+
+}
+
+})();
+
+// появление карточек и блока "почему RafixTime" при скролле
+(function(){
+
+var targets = document.querySelectorAll('.card, .about');
+
+var observer = new IntersectionObserver(function(entries){
+
+entries.forEach(function(entry){
+
+if(entry.isIntersecting){
+entry.target.classList.add('visible');
+}
+
+});
+
+},{ threshold: 0.15 });
+
+targets.forEach(function(t){
+observer.observe(t);
+});
+
+})();
 
 </script>
 
