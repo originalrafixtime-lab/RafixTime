@@ -404,8 +404,9 @@ height:100%;
 background:rgba(0,0,0,0.85);
 display:none;
 justify-content:center;
-align-items:center;
-padding:20px;
+align-items:flex-start;
+padding:60px 20px;
+overflow-y:auto;
 z-index:5000;
 }
 
@@ -419,6 +420,7 @@ text-align:center;
 position:relative;
 border:2px solid orange;
 animation:popup 0.25s ease;
+margin:auto;
 }
 
 .popup img{
@@ -586,13 +588,17 @@ VK
 Классический гриферский режим с PvP, рейдами, кланами и свободой действий.
 </p>
 
-<button class="open-btn" onclick="openMenu()">
+<button class="open-btn" onclick="openMenu('overlay-grief')">
 Подробнее
 </button>
 
 </div>
 
 <div class="card">
+
+<div class="card-media">
+<img src="smp-castle.png" alt="SMP — анархия">
+</div>
 
 <h2>
 🌍 SMP
@@ -604,6 +610,10 @@ VK
 и выживайте так, как считаете нужным. Только вы и мир, где выживает
 сильнейший.
 </p>
+
+<button class="open-btn" onclick="openMenu('overlay-smp')">
+Подробнее
+</button>
 
 </div>
 
@@ -662,11 +672,11 @@ RafixTime © 2026
 
 </footer>
 
-<div class="overlay" id="overlay">
+<div class="overlay" id="overlay-grief">
 
 <div class="popup">
 
-<span class="close" onclick="closeMenu()">
+<span class="close" onclick="closeMenu('overlay-grief')">
 ×
 </span>
 
@@ -695,15 +705,79 @@ RafixTime © 2026
 
 </div>
 
+<div class="overlay" id="overlay-smp">
+
+<div class="popup">
+
+<span class="close" onclick="closeMenu('overlay-smp')">
+×
+</span>
+
+<img src="anarchy-village.png">
+
+<h1>
+🌍 SMP
+</h1>
+
+<p>
+
+🏴 Полная анархия — без кланов администрации и без ограничений
+<br><br>
+
+🛠️ Стройте, гриферьте и выживайте так, как считаете нужным
+<br><br>
+
+⚔️ Никакой защиты территории — побеждает сильнейший
+<br><br>
+
+🌐 Один общий мир, где решает только ваша сила и смекалка
+
+</p>
+
+</div>
+
+</div>
+
 <script>
 
-function openMenu(){
-document.getElementById('overlay').style.display='flex';
+function openMenu(id){
+document.getElementById(id).style.display='flex';
 }
 
-function closeMenu(){
-document.getElementById('overlay').style.display='none';
+function closeMenu(id){
+document.getElementById(id).style.display='none';
 }
+
+// закрытие попапа по клику вне окна
+(function(){
+
+var overlays = document.querySelectorAll('.overlay');
+
+overlays.forEach(function(ov){
+
+ov.addEventListener('click', function(e){
+
+if(e.target === ov){
+ov.style.display='none';
+}
+
+});
+
+});
+
+document.addEventListener('keydown', function(e){
+
+if(e.key === 'Escape'){
+
+overlays.forEach(function(ov){
+ov.style.display='none';
+});
+
+}
+
+});
+
+})();
 
 // плавающие частицы в hero-блоке
 (function(){
